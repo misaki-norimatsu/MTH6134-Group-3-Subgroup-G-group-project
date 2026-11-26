@@ -58,3 +58,47 @@ plot(fitted(pois_conceded), rstandard(pois_conceded),
 abline(h = 0, lwd = 2)
 plot(pois_conceded, 4)
 abline(h = 8/(46 - 2*3), lty = 2)
+
+# Poisson model: interaction ----
+# Interaction between opponent rank and home/away not significant for goals scored
+# (deviance drop 0.36 on 1 df, p=0.548) or goals conceded (0.13 on 1 df, p=0.716), so dropped in both
+
+# Goals scored ----
+# log(E[goals scored]) = -0.899 + 0.054 x opponent rank + 0.693 x Home
+# Opponent rank: rate ratio 1.056 (95% CI 1.017 to 1.097), p=0.005
+#   each place lower an opponent sits multiplies expected goals by about 1.06 (a 5.6% increase)
+# Home: rate ratio 2.00 (95% CI 1.17 to 3.42), p=0.011
+#   Ashford's expected goals at home are double those away against the same opponent
+#   (coefficient 0.693 = ln 2, as home mean 1.74 is exactly double away mean 0.87)
+# Expected goals away: about 0.43 vs top team, 1.50 vs bottom team; at home these double to 0.86 and 3.00
+# Residual deviance 49.79 on 43 df, dispersion approx 1.16, so the Poisson assumption is reasonable
+
+# Goals conceded ----
+# log(E[goals conceded]) = 0.673 - 0.052 x opponent rank - 0.654 x Home
+# Opponent rank: rate ratio 0.949 (95% CI 0.906 to 0.995), p=0.029
+#   each place lower an opponent sits reduces expected goals conceded by about 5%
+# Home: rate ratio 0.52 (95% CI 0.27 to 1.02), p=0.056
+#   Ashford concede about half as many goals at home, but the CI just includes 1, so only borderline evidence
+#   (in the linear model this was significant, p=0.016)
+# Residual deviance 32.80 on 43 df, dispersion approx 0.76 (<1, underdispersed)
+#   so standard errors are slightly conservative, p-values if anything too large
+
+# Unlike the linear model, fitted values and confidence bands can't go below 0
+
+# Poisson model without match 8 (8-0 home win vs bottom team) ----
+# Match 8 also influential in the Poisson model (Cook's distance [X], above 0.2 threshold)
+# Without match 8:
+# Opponent rank: rate ratio 1.034 (95% CI 0.993 to 1.077), p=0.105, no longer significant
+#   effect drops from 5.6% to 3.4% more expected goals per place lower the opponent sits
+# Home: rate ratio 1.71 (95% CI 0.97 to 2.98), p=0.061, no longer significant at 5%
+#   still about 70% more expected goals at home, but the CI now just includes 1
+# Residual deviance 42.39 on 42 df, dispersion approx 1.01, Poisson fit good
+# Both effects stay in the same direction, but neither is significant at 5% without this one match
+# Differs from the linear model, where home advantage stayed significant (p=0.037) without match 8
+
+# Overall ----
+# Poisson GLM more appropriate than linear model for goal counts (no negative predictions, dispersion okay)
+# Ashford score more at home and against lower-ranked teams, and concede fewer against lower-ranked teams
+# Evidence is moderate: goals scored effects partly rely on a single 8-0 win, and with only 46 matches there is limited power to detect these effects
+
+
