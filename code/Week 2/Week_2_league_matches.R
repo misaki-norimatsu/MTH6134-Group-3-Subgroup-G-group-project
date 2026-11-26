@@ -36,7 +36,7 @@ legend("topleft", legend = c("Away","Home"),
 cor(matches$opponent_rank, matches$goals_scored) #0.34
 
 #goals conceded vs opponent rank
-plot(matches$opponent_rank, jiter(matches$goals_conceded, amount = 0.1),
+plot(matches$opponent_rank, jitter(matches$goals_conceded, amount = 0.1),
      xlab = "Opponent rank", ylab = "Goals Conceded",
      main = "Goals conceded vs opponent rank", pch = 19,
      col = c("black","red")[as.factor(matches$home_away)])
