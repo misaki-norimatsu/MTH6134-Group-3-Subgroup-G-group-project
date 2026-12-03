@@ -13,13 +13,22 @@ From these we chose the questions associated with the Binomial injury factor, Po
 ### Executive summary:everyone
 
 ### Binomial model: question decided by Sasha 
-- description of data-Misaki - modelling approach chosen and why-Usman - the results with appropriate uncertainty quantification- Abenezer - brief diagnostic assessment of model fit - Sasha
+- description of data-Misaki
+- modelling approach chosen and why-Usman
+- the results with appropriate uncertainty quantification- Abenezer
+- brief diagnostic assessment of model fit - Sasha
 
 ### Poisson model: question decided by Usman 
-- description of data- Abenezer - modelling approach chosen and why- Sasha - the results with appropriate uncertainty quantification- Misaki - brief diagnostic assessment of model fit - Usman
+- description of data- Abenezer
+- modelling approach chosen and why- Sasha 
+- the results with appropriate uncertainty quantification- Misaki
+- brief diagnostic assessment of model fit - Usman
 
 ### Linear model: question decided by Misaki 
-- description of data-Usman - modelling approach chosen and why- Abenezer - the results with appropriate uncertainty quantification- Sasha - brief diagnostic assessment of model fit - Misaki
+- description of data-Usman
+- modelling approach chosen and why- Abenezer
+- the results with appropriate uncertainty quantification- Sasha
+- brief diagnostic assessment of model fit - Misaki
 
 ###Conclusion: everyone
 
