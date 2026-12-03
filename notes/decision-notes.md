@@ -6,15 +6,15 @@ To decide the questions we each presented a model and question. Sasha- Binomial 
 
 From these we chose the questions associated with the Binomial injury factor, Poission goals scored and Linear playing time model. The group members who presented the questions will finish the code analysis, and the other members will work on the writing report so we each have experience with all aspects of the project.
 
-###Executive summary:everyone
+### Executive summary:everyone
 
-###Binomial model: question decided by Sasha 
+### Binomial model: question decided by Sasha 
 - description of data-Misaki - modelling approach chosen and why-Usman - the results with appropriate uncertainty quantification- Abenezer - brief diagnostic assessment of model fit - Sasha
 
-###Poisson model: question decided by Usman 
+### Poisson model: question decided by Usman 
 - description of data- Abenezer - modelling approach chosen and why- Sasha - the results with appropriate uncertainty quantification- Misaki - brief diagnostic assessment of model fit - Usman
 
-###Linear model: question decided by Misaki 
+### Linear model: question decided by Misaki 
 - description of data-Usman - modelling approach chosen and why- Abenezer - the results with appropriate uncertainty quantification- Sasha - brief diagnostic assessment of model fit - Misaki
 
 ###Conclusion: everyone
