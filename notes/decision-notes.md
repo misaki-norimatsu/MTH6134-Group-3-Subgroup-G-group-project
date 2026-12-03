@@ -30,7 +30,7 @@ From these we chose the questions associated with the Binomial injury factor, Po
 - the results with appropriate uncertainty quantification- Sasha
 - brief diagnostic assessment of model fit - Misaki
 
-###Conclusion: everyone
+### Conclusion: everyone
 
 ## 3/12/2026: 
 
