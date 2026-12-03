@@ -14,4 +14,4 @@
 
 #Exploratory analysis should be built on proportions rather than counts.
 
-#dont need to include 4 plots and a table. 
+#follow example 3, just dont need to include 4 plots and a table. 
