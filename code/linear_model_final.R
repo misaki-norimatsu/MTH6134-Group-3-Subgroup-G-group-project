@@ -1,0 +1,84 @@
+#Example 2: Player playing time
+#Response variable: minutes_played
+#Explanatory variables considered: age, position, training_load
+#Final explanatory variables: position, training_load
+#Outcome type: Numerical
+#Potential model: Linear regression
+
+#Full model for example 2
+model_minutes_full <- lm(
+  minutes_played ~ age + position + training_load,
+  data = players
+)
+
+#Reduced model without age
+model_minutes_reduced <- lm(
+  minutes_played ~ position + training_load,
+  data = players
+)
+
+#ANOVA model comparison
+#Compare the full model with the reduced model to test whether age improves the model
+anova(model_minutes_reduced, model_minutes_full)
+
+#Select the reduced model as the final model because age does not significantly improve the model
+model_minutes <- model_minutes_reduced
+
+#The results of the final model
+summary(model_minutes)
+
+#Diagnostic plots
+par(mfrow = c(2, 2))
+plot(model_minutes)
+par(mfrow = c(1, 1))
+
+#Analysis of example 2:
+#The model examines how position and training load are associated with players' minutes played.
+#The ANOVA comparison gave a p-value of 0.806, which is greater than 0.05.
+#This suggests that including age does not significantly improve the model after accounting for position and training load.
+#Therefore, the reduced model containing position and training_load was selected as the final model.
+#The coefficients in the model summary show the estimated differences in playing time associated with each explanatory variable, holding the other variable constant.
+
+#Residuals and diagnostics for example 2:
+#Four diagnostic plots
+par(mfrow = c(2, 2))
+par(mar = c(4, 4, 2, 1))
+plot(model_minutes, which = 1)
+plot(model_minutes, which = 2)
+plot(model_minutes, which = 4)
+plot(model_minutes, which = 5)
+par(mfrow = c(1, 1))
+
+#Calculate residuals
+predicted_minutes <- fitted(model_minutes)
+raw_residuals_minutes <- residuals(model_minutes)
+head(data.frame(
+  observed = players$minutes_played,
+  predicted = predicted_minutes,
+  residual = raw_residuals_minutes
+))
+
+#Largest absolute studentised residuals
+head(sort(abs(rstudent(model_minutes)), decreasing = TRUE), 5)
+
+#Cook's distances
+cook_minutes <- cooks.distance(model_minutes)
+head(sort(cook_minutes, decreasing = TRUE), 5)
+
+#Rough screening threshold
+4 / nrow(players)
+
+#Analysis from residuals and diagnostics:
+#The residuals versus fitted plot shows no strong systematic pattern, suggesting that the linearity assumption is reasonably satisfied.
+#The Normal Q-Q plot shows that most points follow the reference line, suggesting that the residuals are approximately normally distributed, although there are some deviations at the tails.
+#The residuals show no obvious funnel-shaped pattern, suggesting that the constant variance assumption is reasonably satisfied.
+#Cook's distance identifies some potentially influential observations, particularly observations 531, 43 and 297.
+#These observations exceed the rough 4/n screening threshold, but this does not mean they should automatically be removed.
+#The largest absolute studentised residual is approximately 2.88, suggesting that there are no extremely large residuals based on the common threshold of 3.
+#Overall, the diagnostic plots suggest that the final model provides a reasonably acceptable fit, although some observations have potential influence.
+
+#Identify the five observations with the largest Cook's distances
+players[order(cook_minutes, decreasing = TRUE)[1:5], ]
+
+#Identify the five observations with the largest absolute studentised residuals
+players[order(abs(rstudent(model_minutes)), decreasing = TRUE)[1:5], ]
