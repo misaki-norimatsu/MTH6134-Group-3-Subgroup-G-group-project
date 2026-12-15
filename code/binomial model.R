@@ -1,10 +1,19 @@
 #Consider a binary outcome in the data and fit a model for it.
 
 library(arm)
+library(MASS)
 
 source("code/load_data.R")
 
 #The variable injured is binomial, with 1 injured and 0 not injured, so a binomial glm is appropriate.
+
+#Eda
+mean(league$injured) #proportion of overall injured
+xtabs(~prev_injuries+ injured, data=league) #counts by previous injuries.
+
+glm_null<- glm(injured~1, data= league, family="binomial") #Start null model
+summary(glm_null)
+anova(glm_null, test = "Chisq") #Residial deviance is lower than null deviance so predictors improve fit over null model.
 
 glm<-glm(injured ~ age + minutes_played + bmi + training_load + prev_injuries, data = league, family = "binomial")
 summary(glm)
@@ -21,7 +30,7 @@ exp(summary(glm)$coef[5,1])
 exp(summary(glm)$coef[6,1])
 #The odds for having injuries for players that have previous injuries increase by 67.1%. Each extra previous injury multiplies odds of injury by 1.671, with same other variables.
 
-confint.default(glm)
+confint(glm)
 #Minutes played and bmi include 0 in the Confidence Interval which means it could be 0 and have no significant effect on probability of injury.
 
 par(mfrow=c(1,2))
@@ -38,6 +47,12 @@ binnedplot(x = fitted(glm),
            xlab = "Fitted probability")
 
 #Most points are within the bands, suggesting an acceptable fit, however they are not very centered around the zero line, and 6 points are outside which may indicate some lack of fit, with the model not capturing the relationship between injuries and other explanatory variables. 
+
+glm_1<- glm(injured~age +minutes_played+training_load+prev_injuries, data=league, family="binomial")
+anova(glm_1, glm, test="Chisq") #p=0.514>0.05 so drop bmi
+
+glm_1.1<- glm(injured~age +training_load+prev_injuries, data=league, family="binomial")
+anova(glm_1.1, glm_1, test="Chisq") #p=0.5853>0.05 so drop minutes_played
 
 glm_2<-glm(injured ~ age * minutes_played, data = league, family = "binomial")
 summary(glm_2)
@@ -58,8 +73,6 @@ summary(glm_full_interaction)
 anova(glm, glm_full_interaction, test= "Chisq")
 #The p values is 0.0002387 so adding the interaction did significantly improve the fit.
 
-AIC(glm, glm_full_interaction)
-#Model with interaction has lower AIC.
 
 r1<-residuals(glm)
 r2<-residuals(glm_full_interaction)
@@ -86,7 +99,7 @@ summary(glm_4)
 glm_5<-glm(injured ~ age * bmi, data = league, family = "binomial")
 summary(glm_5)
 
-#The interaction is slightly significant, however it is less significant then training_load so have focused on training_load. May revisit this interaction if using this model.
+#The interaction is slightly significant, however it is less significant then training_load so have focused on training_load. BMI was removed so this was not included.
 
 glm_6<-glm(injured ~ training_load * prev_injuries, data = league, family = "binomial")
 summary(glm_6)
@@ -96,15 +109,34 @@ summary(glm_6)
 #When analysing the significant variables, the interaction that is most significant is between age and training load.
 
 glm_7<- glm(injured ~ age* training_load +prev_injuries, data =league, family="binomial")
-AIC(glm, glm_full_interaction, glm_7) #glm_7 lowest aic, so drop minutes_played and bmi.
 summary(glm_7) #All terms are signigcant
-anova(glm_7, test="Chisq") #Each term reduces deviance significantly.
+anova(glm_1.1, glm_7, test="Chisq") #Adding interaction reduces deviance significantly.
 
 binnedplot(x = fitted(glm_7),
            y = residuals(glm_7,type="response"),
            xlab = "Fitted probability",
-           )
-#Most points fall within bands with 3 outside. Around 0 with no curve, so no clear evidence of lack of fit.
+)
+#Goodness of fit test with binned plot because binomial. Most points fall within bands with 3 outside. Around 0 with no curve, so no clear evidence of lack of fit.
+
+qqnorm(rstandard(glm_7, type= "deviance"));qqline(rstandard(glm_7, type= "deviance"))
+#Plot is 2 seperate lines not follwing qqline. Deviance residuals for binomial data make qqplot not useful for checking fit so binned residual is used.
+r<-rstandard(glm_7, type ="deviance")
+par(mfrow=c(1,2))
+plot(fitted(glm_7),r,xlab="Fitted Values",ylab="Standard deviance residuals")
+abline(h=0,lty=2)
+qqnorm(r);qqline (r ,col="red")
+par (mfrow=c(1,1))
+
+glm_8<- glm(injured~age*training_load + prev_injuries + age*bmi, data=league, family= "binomial")
+summary(glm_8)
+anova (glm_7, glm_8, test= "Chisq")
+#There is no evidence  that the interaction term age and bmi improves fit, so glm_7 remains the final model and this interaction is not included.
+
+#odds ratios
+confint(glm_7)
+exp(cbind(OR=coef(glm_7), confint.default(glm_7))) # The intervals for the models coefiicents all exclude 1 so are significant.Interaction and previous injury multiples odds of injury.
+#Odds ratio for age at mean training load is 1.10 with 95% CI [1.04,1.17]. The interval does not include 1 so older players have higher odds of injury at average training load, which is as expected.
+
 
 #Final model: logit(p)= B0+B1*age+b2*training_load+b3*age:training_load +b4*prev_injuries (dropped minutes_played and bmi because not significant by aic)
 
