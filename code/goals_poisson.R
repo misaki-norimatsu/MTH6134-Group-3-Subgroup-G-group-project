@@ -101,4 +101,30 @@ abline(h = 8/(46 - 2*3), lty = 2)
 # Ashford score more at home and against lower-ranked teams, and concede fewer against lower-ranked teams
 # Evidence is moderate: goals scored effects partly rely on a single 8-0 win, and with only 46 matches there is limited power to detect these effects
 
+# Extra checks for the Poisson models ----
 
+# 1. Does each model fit well? (p above 0.05 = no sign of a bad fit)
+pchisq(deviance(pois_scored), df.residual(pois_scored), lower.tail = FALSE)     # 0.22
+pchisq(deviance(pois_conceded), df.residual(pois_conceded), lower.tail = FALSE) # 0.87
+
+# 2. Do we need both opponent rank and home advantage? (p below 0.05 = keep)
+drop1(pois_scored, test = "Chisq")    # rank p = 0.004, home p = 0.009
+drop1(pois_conceded, test = "Chisq")  # rank p = 0.027, home p = 0.0496 (borderline)
+
+# 3. Rate ratios with 95% confidence intervals (use these in the report)
+exp(cbind(RR = coef(pois_scored), confint(pois_scored)))
+exp(cbind(RR = coef(pois_conceded), confint(pois_conceded)))
+
+# 4. How much does the 8-0 win (match 8) affect the results?
+cooks.distance(pois_scored)[8]            # 0.64, well above the 0.2 threshold
+drop1(pois_scored_no8, test = "Chisq")    # without it: rank p = 0.10, home p = 0.06
+
+# 5. Diagnostic figure for the report (goals scored)
+res_scored <- rstandard(pois_scored)
+par(mfrow = c(1, 2))
+plot(fitted(pois_scored), res_scored, pch = 19,
+     xlab = "Fitted values", ylab = "Standardised deviance residuals")
+abline(h = 0, lty = 2)
+qqnorm(res_scored, pch = 19, main = "")
+qqline(res_scored, col = "red")
+par(mfrow = c(1, 1))
