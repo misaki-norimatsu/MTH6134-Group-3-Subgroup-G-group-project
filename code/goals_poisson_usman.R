@@ -1,3 +1,5 @@
+source("code/load_data.R")
+
 ranks <- 1:24
 new_away <- data.frame(opponent_rank = ranks, home_away = "Away")
 new_home <- data.frame(opponent_rank = ranks, home_away = "Home")
