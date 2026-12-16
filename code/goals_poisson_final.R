@@ -3,6 +3,10 @@
 
 source("code/load_data.R") # loads the matches data
 
+#EDA ----
+prop.table(table(matches$goals_scored)) #proportions
+summary(matches) #averages
+
 ranks <- 1:24
 new_away <- data.frame(opponent_rank = ranks, home_away = "Away")
 new_home <- data.frame(opponent_rank = ranks, home_away = "Home")
