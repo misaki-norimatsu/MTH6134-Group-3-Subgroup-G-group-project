@@ -21,11 +21,30 @@ model_minutes_reduced <- lm(
 #Compare the full model with the reduced model to test whether age improves the model
 anova(model_minutes_reduced, model_minutes_full)
 
+#Interaction model
+model_minutes_interaction <- lm(
+  minutes_played ~ (age + position + training_load)^2,
+  data = players
+)
+
+#Compare the full additive model with the interaction model
+anova(model_minutes_full, model_minutes_interaction)
+
+#Analysis of interaction model:
+#The ANOVA comparison between the full additive model and the interaction model gave an F-statistic of 0.8246 and a p-value of 0.567.
+#Since the p-value is greater than 0.05, the interaction terms are not statistically significant overall.
+#This suggests that there is insufficient evidence that the relationship between playing time and one explanatory variable depends on another explanatory variable.
+#Therefore, adding interaction terms does not significantly improve the model, and the simpler additive model is preferred.
+#The additive model was retained, with age subsequently removed because it did not significantly improve the model (p = 0.806).
+
 #Select the reduced model as the final model because age does not significantly improve the model
 model_minutes <- model_minutes_reduced
 
 #The results of the final model
 summary(model_minutes)
+
+#Calculate 95% confidence intervals for the model coefficients
+confint(model_minutes, level = 0.95)
 
 #Diagnostic plots
 par(mfrow = c(2, 2))
