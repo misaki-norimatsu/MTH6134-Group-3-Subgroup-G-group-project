@@ -5,6 +5,42 @@
 #Outcome type: Numerical
 #Potential model: Linear regression
 
+#Load the data
+source("code/load_data.R")
+
+#Prepare categorical variables
+players$team <- factor(players$team)
+players$position <- factor(players$position)
+
+#Linear model EDA
+
+#Summary statistics
+summary(players[, c("minutes_played", "age", "training_load")])
+
+#Distribution of playing time
+hist(players$minutes_played,
+     main = "Distribution of Minutes Played",
+     xlab = "Minutes Played")
+
+#Playing time by position
+boxplot(minutes_played ~ position,
+        data = players,
+        main = "Minutes Played by Position",
+        xlab = "Position",
+        ylab = "Minutes Played")
+
+#Playing time by training load
+plot(players$training_load, players$minutes_played,
+     main = "Minutes Played vs Training Load",
+     xlab = "Training Load",
+     ylab = "Minutes Played")
+
+#Playing time by age
+plot(players$age, players$minutes_played,
+     main = "Minutes Played vs Age",
+     xlab = "Age",
+     ylab = "Minutes Played")
+
 #Full model for example 2
 model_minutes_full <- lm(
   minutes_played ~ age + position + training_load,
@@ -45,11 +81,6 @@ summary(model_minutes)
 
 #Calculate 95% confidence intervals for the model coefficients
 confint(model_minutes, level = 0.95)
-
-#Diagnostic plots
-par(mfrow = c(2, 2))
-plot(model_minutes)
-par(mfrow = c(1, 1))
 
 #Analysis of example 2:
 #The model examines how position and training load are associated with players' minutes played.
