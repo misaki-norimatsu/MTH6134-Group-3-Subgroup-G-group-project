@@ -4,7 +4,8 @@
 source("code/load_data.R") # loads the matches data
 
 #EDA ----
-prop.table(table(matches$goals_scored)) #proportions
+prop.table(xtabs(goals_scored~home_away, data=matches)) #proportions
+prop.table(xtabs(goals_conceded~home_away, data=matches)) #proportions
 summary(matches) #averages
 
 ranks <- 1:24
