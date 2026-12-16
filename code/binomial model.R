@@ -124,7 +124,7 @@ r<-rstandard(glm_7, type ="deviance")
 par(mfrow=c(1,2))
 plot(fitted(glm_7),r,xlab="Fitted Values",ylab="Standard deviance residuals")
 abline(h=0,lty=2)
-qqnorm(r);qqline (r ,col="red")
+qqnorm(r);qqline (r)
 par (mfrow=c(1,1))
 
 glm_8<- glm(injured~age*training_load + prev_injuries + age*bmi, data=league, family= "binomial")
