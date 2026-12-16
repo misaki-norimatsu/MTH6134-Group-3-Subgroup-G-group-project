@@ -9,15 +9,16 @@ source("code/load_data.R")
 
 #Eda
 mean(league$injured) #proportion of overall injured
-xtabs(~prev_injuries+ injured, data=league) #counts by previous injuries.
+xtabs(injured~prev_injuries, data=league)/ xtabs(~ prev_injuries, data=league) #proportions of injured by previous injuries, as other groups are continuous.
+summary(league) #Overall injury rate  620 players across 24 teams, and mean averages of other variables.
 
-glm_null<- glm(injured~1, data= league, family="binomial") #Start null model
+glm_null<- glm(injured~1, data= league, family="binomial") #Start null model, no predictors
 summary(glm_null)
-anova(glm_null, test = "Chisq") #Residial deviance is lower than null deviance so predictors improve fit over null model.
+
 
 glm<-glm(injured ~ age + minutes_played + bmi + training_load + prev_injuries, data = league, family = "binomial")
 summary(glm)
-anova(glm, test = "Chisq")
+anova(glm, test = "Chisq") #Residual deviance lower than null model so predictors improve fit over null.
 
 #Age, and previous injuries have very low p values so is strongly significant predictor of injuries and signifcantly reduce the deviance. Training load is also a significant predictor. As these are positive coefficients estimates, this suggests that as age, training load, and previous injuries increase, the probability of injuries increase. 
 #Minutes played, and BMI have p values greater than 5% so are not significant predictors of injury and do nore reduce the deviance.
