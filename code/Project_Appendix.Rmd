@@ -1,0 +1,22 @@
+---
+title: "Project_Appendix"
+output: word_document
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+##Q1 (Binomial)
+```{r}
+source("binomial model.R", echo =TRUE)
+```
+
+##Q2 (Poisson)
+```{r}
+source("goals_poisson_final.R", echo =TRUE)
+```
+
+##Q3 (Linear)
+```{r}
+source("linear_model_final.R", echo =TRUE)
+```
